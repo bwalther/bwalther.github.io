@@ -1,0 +1,18 @@
+<button id="topBtn" title="Go to top">Top</button>
+
+<div class="title-bar" data-responsive-toggle="site-menu" data-hide-for="medium">
+    <button class="menu-icon dark" type="button" data-toggle="site-menu"></button>
+    <div class="title-bar-title">&nbsp;<a href="{{ '/' | relative_url }}">{{ site.title }}</a></div>
+</div>
+
+<div class="top-bar">
+    <div class="top-bar-title show-for-medium">
+        <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    </div>
+    <div class="top-bar-right" id="site-menu">
+        <ul class="menu">
+            <li{% if page.url == '/' %} class="is-active"{% endif %}><a href="{{ '/' | relative_url }}">Trips</a></li>
+            <li{% if page.url == '/map/' %} class="is-active"{% endif %}><a href="{{ '/map/' | relative_url }}">Map</a></li>
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,9 @@
+# Countries you have visited that are not part of any trip page.
+# They are added to the map alongside the countries listed in each trip.
+# code: ISO 3166 alpha-3 (see _data/countries.yml); note: optional text shown in the list.
+#
+# - code: CHE
+#   note: Home
+# - code: ITA
+#   note: Weekend trips
+[]

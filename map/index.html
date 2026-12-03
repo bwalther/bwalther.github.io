@@ -1,0 +1,28 @@
+---
+layout: default
+title: Map
+needs_map: true
+---
+{% capture map_json %}{% include country-json.html trips=site.trips extra=site.data.visited %}{% endcapture %}
+
+{% capture rows %}{% for t in site.trips %}{% for code in t.countries %}{{ site.data.countries[code] | default: code }}|{{ code }};{% endfor %}{% endfor %}{% for v in site.data.visited %}{{ site.data.countries[v.code] | default: v.code }}|{{ v.code }};{% endfor %}{% endcapture %}
+{% assign rows = rows | split: ";" | uniq | sort %}
+
+<div class="home-intro">
+    <h2>Countries visited</h2>
+    <p>{{ rows.size }} countries. Hover or tap a country to see the trips.</p>
+</div>
+
+{% include world-map.html countries=map_json %}
+
+<ul class="country-list">
+    {% for row in rows %}
+    {% assign parts = row | split: "|" %}
+    {% assign code = parts[1] %}
+    <li>
+        <strong>{{ parts[0] }}</strong>
+        {% for t in site.trips %}{% if t.countries contains code %}<a href="{{ t.url | relative_url }}">{{ t.nav_title | default: t.title }}</a> {% endif %}{% endfor %}
+        {% for v in site.data.visited %}{% if v.code == code and v.note %}<span class="country-note">{{ v.note }}</span>{% endif %}{% endfor %}
+    </li>
+    {% endfor %}
+</ul>

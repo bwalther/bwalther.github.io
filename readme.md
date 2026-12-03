@@ -1,70 +1,84 @@
-# ZURB Template
+# Travels
 
-[![devDependency Status](https://david-dm.org/zurb/foundation-zurb-template/dev-status.svg)](https://david-dm.org/zurb/foundation-zurb-template#info=devDependencies)
+Source for https://bwalther.github.io/: a Jekyll site that GitHub Pages builds automatically on every push to `master`. There is no build step to run yourself.
 
-**Please open all issues with this template on the main [Foundation for Sites](https://github.com/zurb/foundation-sites/issues) repo.**
+- **Home** (`index.html`): a card for every trip, newest first.
+- **Trip pages** (`/trips/<name>/`): one per file in `_trips/`.
+- **Map** (`/map/`): an interactive world map of every country visited, collected from all trips plus `_data/visited.yml`.
 
-This is the official ZURB Template for use with [Foundation for Sites](http://foundation.zurb.com/sites). We use this template at ZURB to deliver static code to our clients. It has a Gulp-powered build system with these features:
+## Add a trip
 
-- Handlebars HTML templates with Panini
-- Sass compilation and prefixing
-- JavaScript module bundling with webpack
-- Built-in BrowserSync server
-- For production builds:
-  - CSS compression
-  - JavaScript module bundling with webpack
-  - Image compression
+1. Put the trip's images in `assets/img/`.
+2. Create `_trips/<name>.md`. The file name becomes the URL, e.g. `_trips/japan-2023.md` → `/trips/japan-2023/`.
+3. Fill in the front matter. Every field except `title` and `start` is optional:
 
-## Installation
+```yaml
+---
+title: Japan 2023                 # shown on the card and the page
+nav_title: Japan                  # short name used in lists (optional)
+start: 2023-05-01                 # YYYY-MM-DD; trips are sorted by this
+end: 2023-05-20
+end_note: ""                      # e.g. "due to Corona"
+location: Switzerland
+instagram: steadyleaps
+thumb: /assets/img/thumb-japan.jpg   # card image on the home page
+summary: Two weeks of trains, temples and ramen.
+countries: [JPN]                  # ISO alpha-3 codes, see _data/countries.yml
+stats: [1 country, 20 days]
+stat_images:                      # small images, enlarged on click
+  - img: /assets/img/japan-overview.png
+    alt: Overview
+sections:                         # each one is a block and a link in the trip menu
+  - id: tokyo                     # anchor, no spaces
+    title: Tokyo
+    nav: Tokyo                    # menu label (optional, defaults to title)
+    dates: May 2023
+    text: Some **markdown** text.  # optional
+    pics:                         # photo album thumbnails
+      - link: https://photos.app.goo.gl/...
+        img: /assets/img/thumb-tokyo.jpg
+        text: Tokyo
+    flights_img: /assets/img/japan-flights.png
+    notes:                        # bullet list next to the flights image
+      - Shinjuku, Shibuya
+    routes:                       # route images linking to Google Maps
+      - link: https://www.google.com/maps/dir/...
+        img: /assets/img/tokyo-route.png
+        text: Tokyo to Kyoto
+---
+Anything written here, below the front matter, appears above the sections.
+```
 
-To use this template, your computer needs:
+`_trips/rtw-2019.md` is a complete real example.
 
-- [NodeJS](https://nodejs.org/en/) (Version 6 or greater recommended, tested with 6.11.4 and 8.12.0)
-- [Git](https://git-scm.com/)
+## Countries outside trips
 
-This template can be installed with the Foundation CLI, or downloaded and set up manually.
+To mark a country as visited without writing a trip page, add it to `_data/visited.yml`:
 
-### Using the CLI
+```yaml
+- code: CHE
+  note: Home
+```
 
-Install the Foundation CLI with this command:
+## Preview locally (optional)
 
 ```bash
-npm install foundation-cli --global
+bundle install
 ```
-
-Use this command to set up a blank Foundation for Sites project with this template:
 
 ```bash
-foundation new --framework sites --template zurb
+bundle exec jekyll serve
 ```
 
-The CLI will prompt you to give your project a name. The template will be downloaded into a folder with this name.
+Then open http://localhost:4000.
 
-Now `cd` to your project name and to start your project run 
+## Layout
 
-```bash
-foundation watch
-```
-
-### Manual Setup
-
-To manually set up the template, first download it with Git:
-
-```bash
-git clone https://github.com/zurb/foundation-zurb-template projectname
-```
-
-Then open the folder in your command line, and install the needed dependencies:
-
-```bash
-cd projectname
-yarn
-```
-
-Finally, run `yarn start` to run Gulp. Your finished site will be created in a folder called `dist`, viewable at this URL:
-
-```
-http://localhost:8000
-```
-
-To create compressed, production-ready assets, run `yarn run build`.
+| Path | What |
+| --- | --- |
+| `_layouts/default.html`, `_layouts/trip.html` | Page shell and the trip page template |
+| `_includes/` | Navigation, photo grid, routes grid, world map |
+| `assets/css/app.css` | Compiled Foundation theme (from the original 2019 site) |
+| `assets/css/site.css` | Styles for the trip cards and the map |
+| `assets/js/map.js` | Draws the maps (uses d3-geo and topojson in `assets/vendor/`) |
+| `assets/data/world-110m.json` | Country shapes (Natural Earth 1:110m via world-atlas), keyed by ISO alpha-3 |
