@@ -1,0 +1,23 @@
+title: Travels
+description: Trips, photos and routes.
+instagram: steadyleaps
+
+# Each trip is one file in _trips/ and gets its own page at /trips/<file-name>/
+collections:
+  trips:
+    output: true
+    permalink: /trips/:name/
+
+defaults:
+  - scope:
+      type: trips
+    values:
+      layout: trip
+      needs_map: true
+
+exclude:
+  - readme.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

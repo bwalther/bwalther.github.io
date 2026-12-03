@@ -1,0 +1,10 @@
+{% comment %}
+  Interactive world map.
+  include.countries: JSON object { "ZAF": [{"title": "...", "url": "..."}], ... }
+  include.fit: "visited" to zoom to the highlighted countries, otherwise whole world.
+{% endcomment %}
+<div class="world-map" data-world="{{ '/assets/data/world-110m.json' | relative_url }}" data-fit="{{ include.fit | default: 'world' }}">
+    <script type="application/json" class="world-map-data">{{ include.countries }}</script>
+    <div class="world-map-tooltip" hidden></div>
+    <noscript>The map needs JavaScript.</noscript>
+</div>
