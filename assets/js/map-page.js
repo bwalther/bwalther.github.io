@@ -291,8 +291,11 @@
     (state.cont === 'all' ? CONTINENTS : [state.cont]).forEach(function (k) {
       var rows = shown.filter(function (c) { return c.k === k; });
       if (!rows.length) return;
-      var vis = rows.filter(isVisited).length;
-      html += '<section class="mp-group"><h3>' + k + ' <span>' + vis + ' of ' + rows.length + ' visited</span></h3><ul>';
+      // With a status filter on, "x of x visited" says nothing: just count the countries.
+      var label = state.status === 'all'
+        ? rows.filter(isVisited).length + ' of ' + rows.length + ' visited'
+        : rows.length + (rows.length === 1 ? ' country' : ' countries');
+      html += '<section class="mp-group"><h3>' + k + ' <span>' + label + '</span></h3><ul>';
       rows.forEach(function (c) {
         var v = isVisited(c), t = (visited[c.c] || []).filter(function (x) { return x.url; });
         var p = !v && planned[c.c], when = p && p.filter(function (x) { return x.when; })[0];
