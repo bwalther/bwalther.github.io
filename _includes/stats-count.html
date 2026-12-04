@@ -1,1 +1,0 @@
-{% comment %}Sets n_countries: unique countries across all trips plus _data/visited.yml.{% endcomment %}{% assign codes = "" | split: "" %}{% for t in site.trips %}{% assign codes = codes | concat: t.countries %}{% endfor %}{% for v in site.data.visited %}{% assign codes = codes | push: v.code %}{% endfor %}{% assign n_countries = codes | uniq | size %}

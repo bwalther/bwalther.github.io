@@ -272,13 +272,14 @@
     chips.innerHTML = '';
     ['all'].concat(CONTINENTS).forEach(function (k) {
       var list = countries.filter(function (c) { return k === 'all' || c.k === k; });
-      var n = list.filter(isVisited).length;
+      var n = list.filter(isVisited).length, share = list.length ? Math.round(n * 100 / list.length) : 0;
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'mp-chip' + (state.cont === k ? ' on' : '');
-      b.innerHTML = '<span class="mp-chip-name">' + (k === 'all' ? 'World' : k) + '</span>' +
+      b.innerHTML = '<span class="mp-chip-pct">' + share + '%</span>' +
+        '<span class="mp-chip-name">' + (k === 'all' ? 'World' : k) + '</span>' +
         '<span class="mp-chip-n">' + n + '/' + list.length + '</span>' +
-        '<span class="mp-chip-bar"><span style="width:' + (list.length ? n * 100 / list.length : 0) + '%"></span></span>';
+        '<span class="mp-chip-bar"><span style="width:' + share + '%"></span></span>';
       b.addEventListener('click', function () { setCont(k); });
       chips.appendChild(b);
     });
