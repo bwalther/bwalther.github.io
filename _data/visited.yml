@@ -1,9 +1,67 @@
-# Countries you have visited that are not part of any trip page.
-# They are added to the map alongside the countries listed in each trip.
-# code: ISO 3166 alpha-3 (see _data/countries.yml); note: optional text shown in the list.
-#
-# - code: CHE
-#   note: Home
-# - code: ITA
-#   note: Weekend trips
-[]
+# Countries you have visited, beyond the ones listed in each trip in _trips/.
+# code: ISO 3166 alpha-3 (see _data/countries.yml). note: optional, shown on the map page.
+# Countries that are on a trip page don't need to be repeated here, but it doesn't hurt.
+
+# Europe
+- code: CHE
+  note: Home
+- code: LIE
+- code: DEU
+- code: NLD
+- code: GBR
+- code: FRA
+- code: ESP
+- code: PRT
+- code: ITA
+- code: GRC
+- code: MNE
+- code: MKD
+- code: ALB
+- code: SRB
+- code: DNK
+- code: SWE
+- code: FIN
+- code: EST
+- code: LVA
+- code: LTU
+- code: POL
+- code: CZE
+- code: HUN
+- code: ROU
+- code: BGR
+- code: UKR
+- code: BLR
+- code: RUS
+- code: TUR
+- code: XKX   # Kosovo: shown on the map, not counted in the 195
+
+# Africa
+- code: EGY
+- code: GHA
+- code: NAM
+- code: ZAF
+- code: BWA
+- code: ZWE
+- code: ZMB
+- code: KEN
+- code: UGA
+- code: TZA
+- code: RWA
+
+# Asia & Oceania
+- code: ARE
+- code: THA
+- code: VNM
+- code: HKG   # Hong Kong: shown on the map, not counted in the 195
+- code: AUS
+
+# Americas
+- code: USA
+- code: CAN
+- code: MEX
+- code: GTM
+- code: HND
+- code: CUB
+- code: BRA
+- code: ARG
+- code: PER

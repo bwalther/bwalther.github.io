@@ -1,0 +1,46 @@
+# Places and things still to do. Shown on the map page as pins and in the "Bucket list" section.
+# name:  what it is
+# code:  the country (ISO alpha-3). If you haven't been there yet, the country is coloured "on my list".
+# lat/lng: where the pin goes (leave out to use the middle of the country)
+# group: which list it belongs to
+# when:  optional, e.g. 2027
+# Tick something off: delete it here, and add the country to _data/visited.yml.
+
+# ---------- Europe to-do ----------
+- { name: Andorra, code: AND, group: Europe to-do }
+- { name: Belgium, code: BEL, group: Europe to-do }
+- { name: Luxembourg, code: LUX, group: Europe to-do }
+- { name: Ireland, code: IRL, group: Europe to-do }
+- { name: Northern Ireland, code: GBR, lat: 54.65, lng: -6.65, group: Europe to-do }
+- { name: Slovenia, code: SVN, group: Europe to-do }
+- { name: Slovakia, code: SVK, group: Europe to-do }
+- { name: Bosnia and Herzegovina, code: BIH, group: Europe to-do }
+- { name: Croatia, code: HRV, group: Europe to-do }
+- { name: Norway, code: NOR, group: Europe to-do, when: 2027 }
+- { name: Iceland, code: ISL, group: Europe to-do, when: 2027 }
+- { name: Moldova, code: MDA, group: Europe to-do }
+- { name: Paris, code: FRA, lat: 48.86, lng: 2.35, group: Europe to-do }
+- { name: Sardinia, code: ITA, lat: 40.1, lng: 9.0, group: Europe to-do }
+- { name: Corsica, code: FRA, lat: 42.15, lng: 9.1, group: Europe to-do }
+- { name: Greek islands, code: GRC, lat: 37.0, lng: 25.2, group: Europe to-do }
+
+# ---------- Bucket list ----------
+- { name: Surfing in Portugal, note: in warm weather, code: PRT, lat: 38.96, lng: -9.42, group: Bucket list }
+- { name: Alaska, note: summer and winter, code: USA, lat: 63.5, lng: -150.0, group: Bucket list }
+- { name: Canada, note: in summer, code: CAN, lat: 51.4, lng: -116.2, group: Bucket list }
+- { name: Dominican Republic, code: DOM, group: Bucket list }
+- { name: Cycling in Taiwan, code: TWN, lat: 23.7, lng: 121.0, group: Bucket list }
+- { name: Costa Rica, code: CRI, group: Bucket list }
+- { name: Malawi, code: MWI, group: Bucket list }
+- { name: Panama, code: PAN, group: Bucket list }
+- { name: Trinidad Carnival, code: TTO, lat: 10.65, lng: -61.5, group: Bucket list }
+- { name: Hawaii, code: USA, lat: 20.8, lng: -156.3, group: Bucket list }
+- { name: Bora Bora, note: French Polynesia, code: PYF, lat: -16.5, lng: -151.74, group: Bucket list }
+- { name: Angel Falls, note: Venezuela, code: VEN, lat: 5.97, lng: -62.54, group: Bucket list }
+- { name: Philippines, code: PHL, group: Bucket list }
+- { name: Japan, code: JPN, group: Bucket list }
+- { name: More of Brazil, code: BRA, lat: -12.0, lng: -45.0, group: Bucket list }
+- { name: Bali, note: Indonesia, code: IDN, lat: -8.4, lng: 115.2, group: Bucket list }
+- { name: Tasmania, code: AUS, lat: -42.0, lng: 146.6, group: Bucket list }
+- { name: Chile, code: CHL, group: Bucket list }
+- { name: Thai islands, code: THA, lat: 8.0, lng: 98.8, group: Bucket list }

@@ -1,0 +1,14 @@
+{% assign trips = site.trips | sort: "start" | reverse %}
+<div class="trip-cards">
+    {% for t in trips %}
+    <a class="trip-card" href="{{ t.url | relative_url }}">
+        {% if t.thumb %}<div class="trip-card-img"><img src="{{ t.thumb | relative_url }}" alt="" loading="lazy"></div>{% endif %}
+        <div class="trip-card-body">
+            <p class="trip-card-meta">{{ t.start | date: "%b %Y" }}{% if t.end %} – {{ t.end | date: "%b %Y" }}{% endif %}{% if t.countries %} · {{ t.countries.size }} countr{% if t.countries.size == 1 %}y{% else %}ies{% endif %}{% endif %}</p>
+            <h3>{{ t.title }}</h3>
+            {% if t.summary %}<p>{{ t.summary }}</p>{% endif %}
+            <span class="trip-card-more">Read the trip →</span>
+        </div>
+    </a>
+    {% endfor %}
+</div>

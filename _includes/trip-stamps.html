@@ -1,0 +1,18 @@
+{% comment %}
+  Trips as passport stamps pinned over the photo collage.
+  Positions and tilts cycle through the list below, so any number of trips works.
+{% endcomment %}
+{% assign spots = "14,20,-9|58,64,7|26,70,-5|70,16,10|44,40,-3|8,56,6|80,52,-7|36,8,4" | split: "|" %}
+{% assign trips = site.trips | sort: "start" | reverse %}
+<div class="trip-stamps">
+    {% for t in trips %}
+    {% assign i = forloop.index0 | modulo: spots.size %}
+    {% assign spot = spots[i] | split: "," %}
+    <a class="stamp" href="{{ t.url | relative_url }}" style="--top: {{ spot[0] }}%; --left: {{ spot[1] }}%; --tilt: {{ spot[2] }}deg">
+        <span class="stamp-kicker">{{ t.start | date: "%Y" }}{% if t.end %}{% assign y2 = t.end | date: "%Y" %}{% assign y1 = t.start | date: "%Y" %}{% if y2 != y1 %} – {{ y2 }}{% endif %}{% endif %}</span>
+        <span class="stamp-title">{{ t.nav_title | default: t.title }}</span>
+        {% if t.countries %}<span class="stamp-meta">{{ t.countries.size }} countr{% if t.countries.size == 1 %}y{% else %}ies{% endif %}</span>{% endif %}
+        <span class="stamp-go">Open →</span>
+    </a>
+    {% endfor %}
+</div>

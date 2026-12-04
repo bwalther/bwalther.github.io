@@ -11,8 +11,9 @@
     </div>
     <div class="top-bar-right" id="site-menu">
         <ul class="menu">
-            <li{% if page.url == '/' %} class="is-active"{% endif %}><a href="{{ '/' | relative_url }}">Trips</a></li>
+            <li{% if page.url == '/trips/' or page.collection == 'trips' %} class="is-active"{% endif %}><a href="{{ '/trips/' | relative_url }}">Trips</a></li>
             <li{% if page.url == '/map/' %} class="is-active"{% endif %}><a href="{{ '/map/' | relative_url }}">Map</a></li>
+            {% if site.instagram %}<li><a href="https://www.instagram.com/{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
         </ul>
     </div>
 </div>
