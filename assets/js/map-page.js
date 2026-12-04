@@ -19,7 +19,7 @@
   var extraShapes = {}, NAMES = { XKX: 'Kosovo', HKG: 'Hong Kong', TWN: 'Taiwan', PYF: 'French Polynesia' };
   var EXTRA_CONT = { XKX: 'Europe', HKG: 'Asia', TWN: 'Asia', PYF: 'Oceania' };
   var flags = root.dataset.flags;
-  var state = { q: '', status: 'all', cont: 'all', trip: 'all' };
+  var state = { q: '', status: 'all', cont: 'all', trip: 'all', group: true, desc: false };
   var countries = [], byCode = {}, shapes = {};
   var mapEl = root.querySelector('.mp-map'), tooltip = root.querySelector('.world-map-tooltip');
   var svg, g, projection, zoom = { k: 1, x: 0, y: 0 };
@@ -282,12 +282,36 @@
   }
 
   // ---------- List ----------
+  function rowHtml(c) {
+    var html = '';
+    var v = isVisited(c), t = (visited[c.c] || []).filter(function (x) { return x.url; });
+    var p = !v && planned[c.c], when = p && p.filter(function (x) { return x.when; })[0];
+    html += '<li class="mp-row' + (v ? ' is-visited' : '') + (p ? ' is-planned' : '') + '" data-code="' + c.c + '">' +
+      '<img class="mp-flag" src="' + flags + c.f + '.svg" alt="" loading="lazy" width="24" height="18">' +
+      '<span class="mp-name">' + esc(c.n) + '</span>' +
+      '<span class="mp-trips">' + t.map(function (x) { return '<a href="' + esc(x.url) + '">' + esc(x.title) + '</a>'; }).join(' ') + '</span>' +
+      (p ? '<span class="mp-plan">' + (when ? esc(when.when) : 'On my list') + '</span>' : '') +
+      '<span class="mp-status" title="' + (v ? 'Visited' : p ? 'On my list' : 'Not yet') + '">' + (v ? '<i class="fas fa-check"></i>' : '') + '</span></li>';
+    return html;
+  }
   function renderList() {
     var list = root.querySelector('.mp-list');
     var shown = countries.filter(matches);
-    root.querySelector('.mp-results').textContent = shown.length + ' shown';
     if (!shown.length) { list.innerHTML = '<p class="mp-empty">No countries match these filters.</p>'; return; }
+    // Always A-Z inside a continent; without grouping, A-Z or Z-A.
+    shown.sort(function (a, b) { return a.n.localeCompare(b.n); });
     var html = '';
+    if (!state.group) {
+      if (state.desc) shown.reverse();
+      list.classList.add('is-flat');
+      list.innerHTML = '<div class="mp-listhead"><button type="button" class="mp-sort" aria-label="Sort ' + (state.desc ? 'A to Z' : 'Z to A') + '">' +
+        (state.desc ? 'Z–A' : 'A–Z') + '<span class="mp-arrows"><i class="fas fa-caret-up' + (state.desc ? '' : ' on') + '"></i><i class="fas fa-caret-down' + (state.desc ? ' on' : '') + '"></i></span></button>' +
+        '<span>' + shown.length + (shown.length === 1 ? ' country' : ' countries') + '</span></div><ul class="mp-flat">' + shown.map(rowHtml).join('') + '</ul>';
+      list.querySelector('.mp-sort').addEventListener('click', function () { state.desc = !state.desc; renderList(); });
+      hookRows(list);
+      return;
+    }
+    list.classList.remove('is-flat');
     (state.cont === 'all' ? CONTINENTS : [state.cont]).forEach(function (k) {
       var rows = shown.filter(function (c) { return c.k === k; });
       if (!rows.length) return;
@@ -296,19 +320,13 @@
         ? rows.filter(isVisited).length + ' of ' + rows.length + ' visited'
         : rows.length + (rows.length === 1 ? ' country' : ' countries');
       html += '<section class="mp-group"><h3>' + k + ' <span>' + label + '</span></h3><ul>';
-      rows.forEach(function (c) {
-        var v = isVisited(c), t = (visited[c.c] || []).filter(function (x) { return x.url; });
-        var p = !v && planned[c.c], when = p && p.filter(function (x) { return x.when; })[0];
-        html += '<li class="mp-row' + (v ? ' is-visited' : '') + (p ? ' is-planned' : '') + '" data-code="' + c.c + '">' +
-          '<img class="mp-flag" src="' + flags + c.f + '.svg" alt="" loading="lazy" width="24" height="18">' +
-          '<span class="mp-name">' + esc(c.n) + '</span>' +
-          '<span class="mp-trips">' + t.map(function (x) { return '<a href="' + esc(x.url) + '">' + esc(x.title) + '</a>'; }).join(' ') + '</span>' +
-          (p ? '<span class="mp-plan">' + (when ? esc(when.when) : 'On my list') + '</span>' : '') +
-          '<span class="mp-status" title="' + (v ? 'Visited' : p ? 'On my list' : 'Not yet') + '">' + (v ? '<i class="fas fa-check"></i>' : '') + '</span></li>';
-      });
+      html += rows.map(rowHtml).join('');
       html += '</ul></section>';
     });
     list.innerHTML = html;
+    hookRows(list);
+  }
+  function hookRows(list) {
     list.querySelectorAll('.mp-row').forEach(function (r) {
       var c = byCode[r.dataset.code];
       r.addEventListener('mouseenter', function () { [shapes[c.c], c.dotEl].forEach(function (n) { if (n) n.classList.add('hl'); }); });
@@ -376,6 +394,12 @@
   }
 
   // ---------- Filters ----------
+  root.querySelector('.mp-groupbtn').addEventListener('click', function () {
+    state.group = !state.group;
+    this.classList.toggle('on', state.group);
+    this.setAttribute('aria-pressed', state.group);
+    renderList();
+  });
   root.querySelector('.mp-search input').addEventListener('input', function (e) { state.q = e.target.value.trim().toLowerCase(); update(); });
   root.querySelectorAll('.mp-seg button').forEach(function (b) {
     b.addEventListener('click', function () {
