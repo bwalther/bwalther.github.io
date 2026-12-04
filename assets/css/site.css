@@ -123,9 +123,6 @@ a:hover, a:focus { color: var(--sunset); }
   .collage { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 130px; gap: 6px; padding: 0 6px 6px; }
 }
 
-.stats-band { background: var(--ink); color: #fff; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; padding: 3.5rem max(1.5rem, calc((100% - 72rem) / 2)); text-align: center; }
-.stat-num { display: block; font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 1; color: #ffd6b8; }
-.stat-label { display: block; margin-top: .5rem; font-size: .9rem; letter-spacing: .04em; opacity: .85; }
 
 .home-section { max-width: 75rem; margin: 0 auto; padding: 5rem 1.5rem 1rem; }
 .section-head { margin-bottom: 1.8rem; }
@@ -203,7 +200,6 @@ a:hover, a:focus { color: var(--sunset); }
 
 @media (max-width: 40em) {
   .hero h1 br { display: none; }
-  .stats-band { grid-template-columns: repeat(2, 1fr); row-gap: 2rem; }
   .overview-head { padding-top: 4.5rem; }
   .btn-map { top: 1rem; right: 1rem; font-size: .9rem; padding: .5rem 1rem; }
 }
