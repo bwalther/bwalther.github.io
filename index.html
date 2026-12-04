@@ -1,28 +1,46 @@
 ---
 layout: default
+hero: true
+full_width: true
 ---
-{% assign trips = site.trips | sort: "start" | reverse %}
-{% assign country_count = "" | split: "" %}
-{% for t in site.trips %}{% assign country_count = country_count | concat: t.countries %}{% endfor %}
-{% for v in site.data.visited %}{% assign country_count = country_count | push: v.code %}{% endfor %}
-{% assign country_count = country_count | uniq | size %}
-
-<div class="home-intro">
-    <h2>Trips</h2>
-    <p>{{ trips.size }} trip{% if trips.size != 1 %}s{% endif %} · <a href="{{ '/map/' | relative_url }}">{{ country_count }} countries visited</a></p>
-</div>
-
-<div class="grid-x grid-margin-x grid-margin-y small-up-1 medium-up-2 large-up-3">
-    {% for t in trips %}
-    <div class="cell">
-        <a class="card trip-card" href="{{ t.url | relative_url }}">
-            {% if t.thumb %}<img src="{{ t.thumb | relative_url }}" alt="{{ t.title }}" loading="lazy">{% endif %}
-            <div class="card-section">
-                <h4>{{ t.title }}</h4>
-                <p class="trip-dates">{{ t.start | date: "%b %Y" }}{% if t.end %} – {{ t.end | date: "%b %Y" }}{% endif %}{% if t.countries %} · {{ t.countries.size }} countr{% if t.countries.size == 1 %}y{% else %}ies{% endif %}{% endif %}</p>
-                {% if t.summary %}<p>{{ t.summary }}</p>{% endif %}
-            </div>
-        </a>
+<header class="hero">
+    <img class="hero-img" src="{{ '/assets/img/hero-capetown.jpg' | relative_url }}" alt="Table Mountain seen across the water from Bloubergstrand, Cape Town">
+    <div class="hero-inner">
+        <h1>Shake and bake!</h1>
+        <div class="hero-actions">
+            <a class="btn-hero" href="{{ '/map/' | relative_url }}">Where I've been</a>
+            <a class="btn-hero btn-ghost" href="#trips">Read the trips</a>
+        </div>
     </div>
-    {% endfor %}
+    <a class="hero-scroll" href="#trips" aria-label="Scroll down"><i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+</header>
+
+<section id="trips" class="overview" aria-label="Trips">
+<div class="overview-head">
+    <h2>Some people play golf.</h2>
+    <a class="btn-map" href="{{ '/map/' | relative_url }}"><i class="fas fa-globe-africa" aria-hidden="true"></i> Map</a>
 </div>
+<div class="collage">
+    <figure class="big"><img src="{{ '/assets/img/collage/clouds-peak.jpg' | relative_url }}" alt="Clouds rolling over a mountain peak above golden grassland" loading="lazy" style="object-position: 50% 50%"></figure>
+    <figure class="wide"><img src="{{ '/assets/img/collage/road-monument-valley.jpg' | relative_url }}" alt="Road cycling towards Monument Valley" loading="lazy" style="object-position: 40% 60%"></figure>
+    <figure class="tall"><img src="{{ '/assets/img/collage/alpine-lake-road.jpg' | relative_url }}" alt="A quiet road along an alpine lake below snowy peaks" loading="lazy" style="object-position: 50% 50%"></figure>
+    <figure class="tall"><img src="{{ '/assets/img/collage/waterfall.jpg' | relative_url }}" alt="A huge waterfall in clouds of spray" loading="lazy" style="object-position: 60% 50%"></figure>
+    <figure class="wide"><img src="{{ '/assets/img/collage/mtb-cliff-edge.jpg' | relative_url }}" alt="Mountain biker on a cliff edge above a red-rock valley" loading="lazy" style="object-position: 45% 50%"></figure>
+    <figure class="tall"><img src="{{ '/assets/img/collage/dune-run.jpg' | relative_url }}" alt="Running down a sand dune under a big sky" loading="lazy" style="object-position: 45% 50%"></figure>
+    <figure class="wide"><img src="{{ '/assets/img/collage/kites-low-tide.jpg' | relative_url }}" alt="Kites over a turquoise lagoon at low tide" loading="lazy" style="object-position: 50% 40%"></figure>
+    <figure class="wide"><img src="{{ '/assets/img/collage/mtb-alpine-pass.jpg' | relative_url }}" alt="Mountain bike on rocks high above a green valley" loading="lazy" style="object-position: 50% 50%"></figure>
+    <figure><img src="{{ '/assets/img/collage/mtb-canyon-trail.jpg' | relative_url }}" alt="Thumbs up on a canyon singletrack" loading="lazy" style="object-position: 30% 50%"></figure>
+    <figure><img src="{{ '/assets/img/collage/gravel-road.jpg' | relative_url }}" alt="An endless gravel road into the desert" loading="lazy" style="object-position: 50% 60%"></figure>
+    <figure><img src="{{ '/assets/img/collage/campfire.jpg' | relative_url }}" alt="Dancing around a campfire at night" loading="lazy" style="object-position: 40% 60%"></figure>
+    <figure><img src="{{ '/assets/img/collage/beach-house.jpg' | relative_url }}" alt="Barefoot on the sand in front of a palm-thatched beach house" loading="lazy" style="object-position: 45% 50%"></figure>
+    <figure class="wide"><img src="{{ '/assets/img/collage/big-buddha.jpg' | relative_url }}" alt="Friends on the steps below a giant white Buddha" loading="lazy" style="object-position: 50% 22%"></figure>
+</div>
+{% include trip-stamps.html %}
+</section>
+
+{% include stats.html %}
+
+
+
+<section class="quote-band" style="background-image: url('{{ '/assets/img/band-road.jpg' | relative_url }}')">
+</section>

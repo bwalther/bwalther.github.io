@@ -1,28 +1,60 @@
 ---
 layout: default
 title: Map
-needs_map: true
+map_page: true
 ---
-{% capture map_json %}{% include country-json.html trips=site.trips extra=site.data.visited %}{% endcapture %}
+{% capture visited_json %}{% include country-json.html trips=site.trips extra=site.data.visited %}{% endcapture %}
+<div class="mp" data-world="{{ '/assets/data/world-50m.json' | relative_url }}" data-countries="{{ '/assets/data/countries.json' | relative_url }}" data-flags="{{ '/assets/flags/' | relative_url }}">
+    <script type="application/json" class="mp-visited">{{ visited_json }}</script>
+    <script type="application/json" class="mp-bucket">{{ site.data.bucketlist | jsonify }}</script>
 
-{% capture rows %}{% for t in site.trips %}{% for code in t.countries %}{{ site.data.countries[code] | default: code }}|{{ code }};{% endfor %}{% endfor %}{% for v in site.data.visited %}{{ site.data.countries[v.code] | default: v.code }}|{{ v.code }};{% endfor %}{% endcapture %}
-{% assign rows = rows | split: ";" | uniq | sort %}
+    <header class="mp-head">
+        <div class="mp-count">
+            <p class="mp-count-big"><span class="mp-n">–</span> <span class="mp-of">of <span class="mp-total">195</span></span></p>
+            <p class="mp-count-label"><span class="mp-scope">countries in the world</span> visited</p>
+            <div class="mp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+            <p class="mp-left"></p>
+        </div>
+        <div class="mp-chips" role="group" aria-label="Continents"></div>
+    </header>
 
-<div class="home-intro">
-    <h2>Countries visited</h2>
-    <p>{{ rows.size }} countries. Hover or tap a country to see the trips.</p>
+    <div class="mp-mapwrap">
+        <div class="mp-map" aria-label="World map"></div>
+        <div class="mp-zoom">
+            <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+            <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+            <button type="button" data-zoom="reset" aria-label="Show whole world"><i class="fas fa-globe-africa" aria-hidden="true"></i></button>
+        </div>
+        <div class="world-map-tooltip" hidden></div>
+        <div class="mp-legend"><span><span class="sw sw-v"></span>Visited</span><span><span class="sw sw-p"></span>On my list</span><span><span class="sw sw-n"></span>Not yet</span><span><span class="sw sw-pin"></span>Bucket list</span></div>
+    </div>
+
+    <div class="mp-filters">
+        <label class="mp-search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" placeholder="Search a country" aria-label="Search a country"></label>
+        <div class="mp-seg" role="group" aria-label="Show">
+            <button type="button" data-status="all" class="on">All</button>
+            <button type="button" data-status="visited">Visited</button>
+            <button type="button" data-status="planned">On my list</button>
+            <button type="button" data-status="todo">Not visited</button>
+        </div>
+        <select class="mp-cont" aria-label="Continent">
+            <option value="all">All continents</option>
+            {% for k in site.data.continents %}<option value="{{ k }}">{{ k }}</option>{% endfor %}
+        </select>
+        <select class="mp-trip" aria-label="Trip">
+            <option value="all">All trips</option>
+            {% assign trips = site.trips | sort: "start" | reverse %}
+            {% for t in trips %}<option value="{{ t.url | relative_url }}">{{ t.nav_title | default: t.title }}</option>{% endfor %}
+        </select>
+        <span class="mp-results"></span>
+    </div>
+
+    <div class="mp-list"></div>
+    <p class="mp-extras"></p>
+
+    <section class="mp-bucketlist" id="bucket-list">
+        <h2>Bucket list</h2>
+        <p class="mp-bucket-intro">Places and things still to do. Click one to find it on the map.</p>
+        <div class="mp-bucket-groups"></div>
+    </section>
 </div>
-
-{% include world-map.html countries=map_json %}
-
-<ul class="country-list">
-    {% for row in rows %}
-    {% assign parts = row | split: "|" %}
-    {% assign code = parts[1] %}
-    <li>
-        <strong>{{ parts[0] }}</strong>
-        {% for t in site.trips %}{% if t.countries contains code %}<a href="{{ t.url | relative_url }}">{{ t.nav_title | default: t.title }}</a> {% endif %}{% endfor %}
-        {% for v in site.data.visited %}{% if v.code == code and v.note %}<span class="country-note">{{ v.note }}</span>{% endif %}{% endfor %}
-    </li>
-    {% endfor %}
-</ul>

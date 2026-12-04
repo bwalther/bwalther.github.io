@@ -4,7 +4,7 @@ _site
 .jekyll-metadata
 .sass-cache
 Gemfile.lock
-vendor
+/vendor
 node_modules
 *.swp
 .idea
