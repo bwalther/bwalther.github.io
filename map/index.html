@@ -30,7 +30,10 @@ map_page: true
     </div>
 
     <div class="mp-filters">
-        <label class="mp-search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" placeholder="Search a country" aria-label="Search a country"></label>
+        <div class="mp-searchrow">
+            <label class="mp-search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" placeholder="Search a country" aria-label="Search a country"></label>
+            <button type="button" class="mp-groupbtn on" aria-pressed="true" title="Group by continent" aria-label="Group by continent"><i class="fas fa-layer-group" aria-hidden="true"></i></button>
+        </div>
         <div class="mp-seg" role="group" aria-label="Show">
             <button type="button" data-status="all" class="on">All</button>
             <button type="button" data-status="visited">Visited</button>
@@ -46,7 +49,6 @@ map_page: true
             {% assign trips = site.trips | sort: "start" | reverse %}
             {% for t in trips %}<option value="{{ t.url | relative_url }}">{{ t.nav_title | default: t.title }}</option>{% endfor %}
         </select>
-        <span class="mp-results"></span>
     </div>
 
     <div class="mp-list"></div>
