@@ -67,6 +67,9 @@
       var d = path(f);
       if (!d) return;
       var c = byCode[f.id];
+      // Some countries come as more than one shape (Australia + Ashmore and Cartier Is.):
+      // add the extra outline to the existing path so the whole country gets coloured.
+      if (c && shapes[c.c]) { shapes[c.c].setAttribute('d', shapes[c.c].getAttribute('d') + d); return; }
       var p = el('path', { 'class': 'country' + (c ? '' : ' other'), d: d }, g);
       if (!c) {
         if (visited[f.id] || planned[f.id]) {
