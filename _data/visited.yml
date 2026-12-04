@@ -35,6 +35,8 @@
 - code: RUS
 - code: TUR
 - code: XKX   # Kosovo: shown on the map, not counted in the 195
+- code: VAT
+- code: MCO
 
 # Africa
 - code: EGY
@@ -66,3 +68,5 @@
 - code: BRA
 - code: ARG
 - code: PER
+- code: BLZ
+- code: COL
